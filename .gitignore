@@ -1,0 +1,53 @@
+# Python
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*$py.class
+*.pyc
+
+# TypeScript / Node
+**/node_modules/
+**/dist/
+**/build/
+**/yarn-error.log
+**/npm-debug.log*
+*.log
+
+# Java
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+*.class
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Logs
+/tmp/*.log
+
+# ADK runtime artifacts
+**/.adk/
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated example files
+example-*.svg
+
+# Generated trajectory visualizations
+output/*.svg

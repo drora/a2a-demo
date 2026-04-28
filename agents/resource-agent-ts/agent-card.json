@@ -1,0 +1,60 @@
+{
+  "name": "resource_agent",
+  "description": "Manages mission resources including fuel requirements, life support calculations, and total mass budgeting for space missions",
+  "url": "http://localhost:8002",
+  "version": "1.0.0",
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "capabilities": {
+    "streaming": false,
+    "functions": true
+  },
+  "skills": [
+    {
+      "id": "calculateResources",
+      "name": "Calculate Mission Resources",
+      "description": "Calculates complete resource requirements for a space mission including fuel mass, life support mass, and total mass. Can negotiate with Trajectory Agent to optimize if fuel requirements exceed capacity.",
+      "tags": ["resource management", "fuel calculation", "life support", "mass budget"],
+      "parameters": {
+        "trajectory": {
+          "type": "object",
+          "description": "Trajectory data including destination, delta_v (km/s), and duration (days)",
+          "required": true,
+          "properties": {
+            "destination": { "type": "string" },
+            "delta_v": { "type": "number", "description": "Total delta-v in km/s" },
+            "duration": { "type": "number", "description": "Mission duration in days" },
+            "feasible": { "type": "boolean" }
+          }
+        },
+        "crew_size": {
+          "type": "number",
+          "description": "Number of crew members (1-100)",
+          "required": true,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "payload": {
+          "type": "number",
+          "description": "Payload mass in kilograms (100-100,000 kg)",
+          "required": true,
+          "minimum": 100,
+          "maximum": 100000
+        }
+      },
+      "returns": {
+        "feasible": { "type": "boolean", "description": "Whether mission is feasible" },
+        "fuel_required": { "type": "number", "description": "Fuel mass in kg" },
+        "life_support_mass": { "type": "number", "description": "Life support mass in kg" },
+        "total_mass": { "type": "number", "description": "Total mission mass in kg" },
+        "constraints_met": { "type": "boolean" },
+        "negotiation_performed": { "type": "boolean", "description": "Whether agent negotiated with Trajectory Agent" }
+      },
+      "examples": [
+        "Calculate resources for Mars mission: 4 crew, 5000kg payload, 259-day duration, 5.6 km/s delta-v",
+        "Determine fuel and life support for Moon mission with 2 crew"
+      ]
+    }
+  ]
+}
+

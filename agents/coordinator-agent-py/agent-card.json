@@ -1,0 +1,53 @@
+{
+  "name": "coordinator_agent",
+  "description": "Coordinates space mission planning across trajectory and resource agents. Validates mission parameters and orchestrates A2A communication.",
+  "url": "http://localhost:8003",
+  "version": "1.0.0",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "capabilities": {
+    "streaming": true,
+    "functions": true
+  },
+  "skills": [
+    {
+      "id": "plan_mission",
+      "name": "Plan Mission",
+      "description": "Validates and plans a space mission by checking crew size, payload constraints, and coordinating with trajectory and resource agents",
+      "tags": ["mission planning", "validation", "coordination", "space mission"],
+      "parameters": {
+        "mission_id": {
+          "type": "string",
+          "description": "Unique mission identifier (e.g., MARS-001)",
+          "required": true
+        },
+        "destination": {
+          "type": "string",
+          "description": "Target destination (Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn)",
+          "required": true
+        },
+        "crew_size": {
+          "type": "integer",
+          "description": "Number of crew members (1-100)",
+          "required": true
+        },
+        "payload": {
+          "type": "number",
+          "description": "Payload mass in kg (validated based on crew size)",
+          "required": true
+        },
+        "departure_date": {
+          "type": "string",
+          "description": "Planned departure date (YYYY-MM-DD format)",
+          "required": false
+        }
+      },
+      "examples": [
+        "Plan mission MARS-001 to Mars with 4 crew and 5000kg payload",
+        "Plan a Moon mission with 2 astronauts and 2000kg cargo",
+        "Create mission JUPITER-001 to Jupiter with 10 crew, 15000kg payload, departing 2027-03-15"
+      ]
+    }
+  ]
+}
+

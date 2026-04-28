@@ -1,0 +1,7 @@
+{
+  "name": "coordinator_agent",
+  "description": "Coordinates space mission planning across trajectory and resource agents. Validates mission parameters and orchestrates A2A communication.",
+  "url": "http://localhost:8003",
+  "version": "1.0.0"
+}
+

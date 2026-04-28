@@ -1,0 +1,14 @@
+root_agent:
+  name: coordinator_agent
+  
+remote_agents:
+  - name: trajectory_agent
+    url: http://localhost:8001
+    agent_card_url: http://localhost:8001/.well-known/agent-card.json
+    description: Calculates optimal space trajectories using orbital mechanics
+    
+  - name: resource_agent
+    url: http://localhost:8002
+    agent_card_url: http://localhost:8002/.well-known/agent-card.json
+    description: Manages mission resources including fuel and life support calculations
+

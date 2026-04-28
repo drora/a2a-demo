@@ -1,0 +1,22 @@
+{
+  "agents": [
+    {
+      "name": "coordinator_agent",
+      "url": "http://localhost:8003",
+      "language": "python",
+      "description": "Coordinates space mission planning across trajectory and resource agents"
+    },
+    {
+      "name": "trajectory_agent",
+      "url": "http://localhost:8001",
+      "language": "typescript",
+      "description": "Calculates optimal space trajectories using orbital mechanics"
+    },
+    {
+      "name": "resource_agent",
+      "url": "http://localhost:8002",
+      "language": "typescript",
+      "description": "Manages mission resources including fuel and life support calculations"
+    }
+  ]
+}

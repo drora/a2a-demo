@@ -1,0 +1,32 @@
+{
+  "name": "wix-common-adk-a2a-server-ts",
+  "version": "1.0.0",
+  "description": "Shared A2A protocol server for Google ADK TypeScript agents",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepublish": "npm run build"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "peerDependencies": {
+    "@google/adk": "^0.2.0"
+  },
+  "keywords": [
+    "a2a",
+    "agent",
+    "adk",
+    "google",
+    "protocol"
+  ],
+  "author": "Wix",
+  "license": "MIT"
+}
+

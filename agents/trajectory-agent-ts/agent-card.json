@@ -1,0 +1,113 @@
+{
+  "name": "trajectory_agent",
+  "description": "Calculates optimal space trajectories using Hohmann transfer for solar system and interstellar missions. Can also generate SVG visualizations of trajectories.",
+  "url": "http://localhost:8001",
+  "version": "1.0.0",
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "capabilities": {
+    "streaming": false,
+    "functions": true
+  },
+  "skills": [
+    {
+      "id": "calculateTrajectory",
+      "name": "Calculate Trajectory",
+      "description": "Calculates optimal Hohmann transfer trajectory to a destination. Automatically finds the next optimal launch window based on planetary alignment. Returns delta-v requirements, transfer duration, and optimal launch date.",
+      "tags": ["orbital mechanics", "trajectory", "hohmann transfer", "delta-v", "launch window"],
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "description": "Target destination (Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Alpha Centauri, Proxima Centauri)",
+          "required": true
+        },
+        "earliestLaunchDate": {
+          "type": "string",
+          "description": "Earliest possible launch date in YYYY-MM-DD format. The tool will find the next optimal launch window ON OR AFTER this date.",
+          "required": false
+        },
+        "maxDeltaV": {
+          "type": "number",
+          "description": "Optional maximum delta-v constraint in km/s. Use 0 for no constraint.",
+          "required": false,
+          "default": 0
+        }
+      },
+      "returns": {
+        "destination": { "type": "string" },
+        "launch_date": { "type": "string", "description": "Optimal launch date based on planetary alignment" },
+        "delta_v": { "type": "number", "description": "Total delta-v in km/s" },
+        "delta_v_departure": { "type": "number" },
+        "delta_v_arrival": { "type": "number" },
+        "duration": { "type": "number", "description": "Transfer duration in days" },
+        "transfer_orbit_type": { "type": "string" },
+        "launch_window": { "type": "string" },
+        "feasible": { "type": "boolean" },
+        "optimization_applied": { "type": "boolean" }
+      },
+      "examples": [
+        "Calculate trajectory to Mars",
+        "What is the delta-v to reach Jupiter?",
+        "Calculate trajectory to Alpha Centauri starting from March 2026"
+      ]
+    },
+    {
+      "id": "optimizeForDeltaV",
+      "name": "Optimize for Delta-V Constraint",
+      "description": "Optimizes a trajectory to meet a delta-v constraint by adjusting parameters. Used when resource constraints require reduced propellant mass.",
+      "tags": ["optimization", "delta-v constraint", "trajectory optimization"],
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "description": "Target destination",
+          "required": true
+        },
+        "maxDeltaV": {
+          "type": "number",
+          "description": "Maximum delta-v budget in km/s",
+          "required": true
+        }
+      },
+      "returns": {
+        "feasible": { "type": "boolean" },
+        "delta_v": { "type": "number" },
+        "duration": { "type": "number" },
+        "optimization_applied": { "type": "boolean" },
+        "reason": { "type": "string", "description": "Explanation if not feasible" }
+      },
+      "examples": [
+        "Optimize Mars trajectory with maximum 4.5 km/s delta-v",
+        "Can we reach Venus with only 3 km/s?"
+      ]
+    },
+    {
+      "id": "getTrajectoryVisualization",
+      "name": "Get Trajectory Visualization",
+      "description": "Generates an SVG visualization of the Hohmann transfer trajectory showing Earth, destination planet positions, and the transfer orbit arc.",
+      "tags": ["visualization", "svg", "diagram", "orbit"],
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "description": "Target destination (Mercury, Venus, Moon, Mars, Jupiter, Saturn)",
+          "required": true
+        },
+        "earliestLaunchDate": {
+          "type": "string",
+          "description": "Optional earliest launch date in YYYY-MM-DD format",
+          "required": false
+        }
+      },
+      "returns": {
+        "destination": { "type": "string" },
+        "svg": { "type": "string", "description": "Raw SVG content" },
+        "svg_data_url": { "type": "string", "description": "Base64 data URL that can be opened in a browser" },
+        "message": { "type": "string" }
+      },
+      "examples": [
+        "Show me the trajectory to Mars",
+        "Visualize the transfer orbit to Jupiter",
+        "Draw the trajectory diagram for Venus"
+      ]
+    }
+  ]
+}
